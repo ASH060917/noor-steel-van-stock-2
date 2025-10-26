@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Noor Steel — Van Stock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="screen">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img src="assets/NOOR_STEEL_LOGO_512.png" alt="Noor Steel" class="logo" />
+      <div class="brand">NOOR STEEL — Van Stock</div>
+    </div>
+    <div class="actions">
+      <span id="userBadge" class="pill">—</span>
+      <button id="btnLogout" class="btn btn-ghost hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="wrap">
+
+    <!-- LOGIN -->
+    <section id="loginView" class="card center">
+      <h2>Login / লগইন</h2>
+      <div class="row-single">
+        <label><span>Username / ইউজারনেম</span>
+          <input id="loginUser" type="text" autocomplete="username" placeholder="Enter username" />
+        </label>
+      </div>
+      <div class="row-single">
+        <label><span>Password / পাসওয়ার্ড</span>
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password" />
+        </label>
+      </div>
+      <div class="toolbar center">
+        <button id="btnLogin" class="btn">Login / প্রবেশ করুন</button>
+      </div>
+    </section>
+
+    <!-- ADMIN (English only) -->
+    <section id="adminView" class="hidden">
+      <!-- Accounts -->
+      <div class="card">
+        <h2>Admin — User Management</h2>
+        <div class="toolbar">
+          <input id="newAccUsername" type="text" placeholder="New username" />
+          <input id="newAccPassword" type="password" placeholder="New password" />
+          <select id="newAccRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button id="btnAddAccount" class="btn">Add</button>
+        </div>
+        <div class="itemRow header">
+          <div>Username</div><div>Password</div><div>Role</div><div>Action</div>
+        </div>
+        <div id="accountsList" class="vlist"></div>
+      </div>
+
+      <!-- Items -->
+      <div class="card">
+        <h2>Item Management</h2>
+        <div class="toolbar">
+          <input id="newItemName" type="text" placeholder="New Item" />
+          <input id="newItemOpening" type="number" min="0" placeholder="Opening Stock" />
+          <button id="btnAddItem" class="btn">Add</button>
+          <button id="btnResetItems" class="btn btn-ghost">Reset Defaults</button>
+        </div>
+        <div class="itemRow header">
+          <div>Item</div><div>Opening</div><div>Edit</div><div>Delete</div>
+        </div>
+        <div id="itemsList" class="vlist"></div>
+      </div>
+
+      <!-- Reports -->
+      <div class="card">
+        <h2>Reports</h2>
+        <h3 class="sub">📅 Day-wise Report</h3>
+        <div class="row">
+          <label><span>Date</span><input id="dayReportDate" type="date" /></label>
+        </div>
+        <div class="toolbar"><button id="btnDayReport" class="btn">View Report</button></div>
+        <div id="dayReportBox" class="reportBox"></div>
+
+        <h3 class="sub">📈 Maximum Moving Stock (Ascending)</h3>
+        <div class="row">
+          <label><span>Start</span><input id="startDate" type="date" /></label>
+          <label><span>End</span><input id="endDate" type="date" /></label>
+        </div>
+        <div class="toolbar"><button id="btnRangeReport" class="btn">View Moving Stock</button></div>
+        <div id="rangeReportBox" class="reportBox"></div>
+      </div>
+    </section>
+
+    <!-- USER (Bilingual) -->
+    <section id="userView" class="hidden">
+      <div class="card">
+        <h2>Daily Restock / দৈনিক রিস্টক</h2>
+        <div class="row">
+          <label><span>Date / তারিখ</span><input id="workDate" type="date" /></label>
+          <label><span>User / ব্যবহারকারী</span><input id="employeeName" type="text" placeholder="Your name" /></label>
+        </div>
+        <p class="muted small">Enter remaining stock only; Restock auto-calculates / শুধুমাত্র বাকি স্টক লিখুন</p>
+      </div>
+
+      <div class="card scrollable">
+        <div class="itemRow header">
+          <div>Item / আইটেম</div><div>Opening / ওপেনিং</div><div>Remain / বাকি</div><div>Restock / রিস্টক</div>
+        </div>
+        <div id="userItems" class="vlist"></div>
+      </div>
+
+      <div class="toolbar center">
+        <button id="btnComplete" class="btn btn-ok big">Complete / সম্পন্ন</button>
+      </div>
+      <p class="muted small center">Report auto-sent to WhatsApp +968 929 22306</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="muted small">© Noor Steel — Van Stock System</span>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
